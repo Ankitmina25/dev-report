@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Calculator</title>
+</head>
+<body>
+    <main style="max-width:520px;margin:3rem auto;padding:1rem;font-family:system-ui, -apple-system, Arial, sans-serif;">
+        <h1 style="margin-bottom:1rem;">Simple Calculator</h1>
+        <form action="/add" method="get" id="calcForm">
+            <div style="margin-bottom:0.75rem;">
+                <label for="a">First number</label><br>
+                <input type="number" id="a" name="a" required step="any" style="width:100%;padding:0.5rem;" />
+            </div>
+
+            <div style="margin-bottom:0.75rem;">
+                <label for="b">Second number</label><br>
+                <input type="number" id="b" name="b" required step="any" style="width:100%;padding:0.5rem;" />
+            </div>
+
+            <div style="margin-bottom:1rem;">
+                <label for="op">Operation</label><br>
+                <select id="op" name="op" style="width:100%;padding:0.5rem;">
+                    <option value="add">Add (+)</option>
+                    <option value="sub">Subtract (−)</option>
+                    <option value="mul">Multiply (×)</option>
+                    <option value="div">Divide (÷)</option>
+                </select>
+            </div>
+
+            <div style="display:flex;gap:0.5rem;">
+                <button type="submit" style="flex:1;padding:0.6rem;">Calculate</button>
+                <button type="button" id="resetBtn" style="flex:1;padding:0.6rem;">Reset</button>
+            </div>
+        </form>
+
+        <p id="result" aria-live="polite" style="margin-top:1rem;font-weight:600;"></p>
+    </main>
+
+    <script>
+        // Show a quick client-side preview of the result and prevent full page reload
+        const form = document.getElementById('calcForm');
+        const resultEl = document.getElementById('result');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault(); // prevent GET navigation so we can show result immediately
+
+            const a = parseFloat(form.a.value);
+            const b = parseFloat(form.b.value);
+            const op = form.op.value;
+
+            if (isNaN(a) || isNaN(b)) {
+                resultEl.textContent = 'Please enter valid numbers.';
+                return;
+            }
+
+            let res;
+            switch (op) {
+                case 'add': res = a + b; break;
+                case 'sub': res = a - b; break;
+                case 'mul': res = a * b; break;
+                case 'div': res = (b === 0) ? 'Cannot divide by zero' : (a / b); break;
+                default: res = 'Unknown operation';
+            }
+
+            resultEl.textContent = 'Result: ' + res;
+            // If you want the form to still submit to your server, call form.submit() here instead of preventing it.
+        });
+
+        document.getElementById('resetBtn').addEventListener('click', () => {
+            form.reset();
+            resultEl.textContent = '';
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+/* Theme variables */
+:root {
+  --bg: #f7f8fb;
+  --card: #fff;
+  --accent: #e50914; /* Netflix red */
+  --muted: #b3b3b3;
+  --text: #e50914; /* Netflix red for main text */
+  --input-bg: #fff;
+  --input-border: #ddd;
+  --button-bg: #fff;
+  --button-border: #ddd;
+}
+[data-theme="dark"] {
+  --bg: #181a1b;
+  --card: #23272b;
+  --accent: #e50914;
+  --muted: #b3b3b3;
+  --text: #e50914;
+  --input-bg: #23272b;
+  --input-border: #444;
+  --button-bg: #23272b;
+  --button-border: #444;
+}
+
+*{box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  transition: background 0.3s, color 0.3s;
+}
+
+.site-header{
+  background:var(--card);
+  padding:12px 16px;
+  border-bottom:1px solid var(--input-border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.site-header h1{margin:0;font-size:1.2rem;color:var(--text) !important;}
+.nav a{margin-left:10px;text-decoration:none;color:var(--muted)}
+.nav a.active{font-weight:600;color:var(--text) !important;}
+
+.container{max-width:900px;margin:22px auto;padding:0 16px}
+.card{background:var(--card);padding:18px;border-radius:8px;box-shadow:0 6px 18px rgba(10,10,15,0.08);color:var(--text);border:1px solid var(--input-border)}
+.card h2{color:var(--text) !important;}
+
+.field{margin-bottom:12px}
+.field label{display:block;font-size:0.9rem;margin-bottom:6px;color:var(--text) !important;}
+.field input[type="text"], .field input[type="number"], .field input[type="file"], .field input[type="email"]{
+  width:100%;padding:8px;border:1px solid var(--input-border);border-radius:6px;background:var(--input-bg);color:var(--text);transition: background 0.3s, color 0.3s;
+}
+
+.field-inline{display:flex;gap:12px;align-items:flex-end}
+.field-inline > div{flex:1}
+
+.photo-preview{margin-top:10px;display:none}
+.photo-preview img{max-width:160px;border-radius:8px;border:1px solid var(--input-border)}
+
+.buttons{margin-top:12px}
+.buttons button{padding:8px 12px;margin-right:8px;border-radius:6px;border:1px solid var(--button-border);background:var(--button-bg);cursor:pointer;color:var(--text) !important;transition: background 0.3s, color 0.3s;}
+
+.theme-toggle {
+  background: none;
+  border: none;
+  font-size: 1.3rem;
+  cursor: pointer;
+  color: var(--accent);
+  margin-left: 10px;
+  transition: color 0.3s;
+}
+.theme-toggle:focus {
+  outline: 2px solid var(--accent);
+}
+
+.subjects{width:100%;border-collapse:collapse;margin-top:12px}
+.subjects th, .subjects td{border:1px solid #eee;padding:8px;text-align:left}
+.add-row{display:flex;gap:8px;margin-top:10px}
+.add-row input{flex:1;padding:8px;border:1px solid #ddd;border-radius:6px}
+.add-row button{padding:8px 12px;border-radius:6px}
+.site-footer{text-align:center;padding:12px;color:var(--muted);font-size:0.9rem}

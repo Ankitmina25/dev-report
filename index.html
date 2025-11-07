@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>About Me - Demo</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header class="site-header">
+        <h1>My Profile</h1>
+        <nav class="nav">
+            <a href="index.html" class="active">About</a>
+            <a href="current.html">Current Subjects</a>
+            <a href="previous.html">Previous Subjects</a>
+        </nav>
+        <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark/light mode">🌓</button>
+    </header>
+
+    <main class="container">
+        <section class="card about">
+            <h2>About Me</h2>
+
+            <form id="profileForm">
+                <div class="field">
+                    <label for="name">Name</label>
+                    <input id="name" type="text" placeholder="Your full name" value="Ankit meena">
+                </div>
+
+                <div class="field">
+                    <label for="roll">Roll No.</label>
+                    <input id="roll" type="text" placeholder="Roll number" value="53">
+                </div>
+
+                <div class="field-inline">
+                    <div>
+                        <label for="semester">Semester</label>
+                        <input id="semester" type="number" min="1" max="12" value="5">
+                    </div>
+                    <div>
+                        <label for="cgpi">CGPI</label>
+                        <input id="cgpi" type="number" step="0.01" min="0" max="10" value="6.8">
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="photo">Insert your snap (photo)</label>
+                    <input id="photo" type="file" accept="image/*">
+                </div>
+
+                <div class="photo-preview" id="previewWrap">
+                    <img id="photoPreview" alt="Photo preview (none)" />
+                </div>
+
+                <div class="buttons">
+                    <button type="button" id="saveBtn">Save locally</button>
+                    <button type="button" id="calcBtn">Show CGPI (alert)</button>
+                </div>
+            </form>
+
+            <div class="summary" id="summary">
+                <!-- summary filled by JS -->
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <small>Assignment demo — replace content with your own.</small>
+    </footer>
+
+    <script>
+        // Theme toggle logic
+        const themeToggle = document.getElementById('themeToggle');
+        function setTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+        }
+        themeToggle.addEventListener('click', () => {
+            const current = document.documentElement.getAttribute('data-theme') || 'light';
+            setTheme(current === 'dark' ? 'light' : 'dark');
+        });
+        // On load, set theme from localStorage
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme) setTheme(savedTheme);
+        });
+
+        // Image preview
+        const photo = document.getElementById('photo');
+        const photoPreview = document.getElementById('photoPreview');
+        const previewWrap = document.getElementById('previewWrap');
+        const nameIn = document.getElementById('name');
+        const rollIn = document.getElementById('roll');
+        const semIn = document.getElementById('semester');
+        const cgpiIn = document.getElementById('cgpi');
+        const summary = document.getElementById('summary');
+
+        photo.addEventListener('change', (ev) => {
+            const f = ev.target.files[0];
+            if (!f) {
+                photoPreview.src = '';
+                previewWrap.style.display = 'none';
+                return;
+            }
+            const url = URL.createObjectURL(f);
+            photoPreview.src = url;
+            photoPreview.onload = () => URL.revokeObjectURL(url);
+            previewWrap.style.display = 'block';
+        });
+
+        function updateSummary() {
+            summary.innerHTML = `
+        <h3>Current Details</h3>
+        <p><strong>Name:</strong> ${escapeHtml(nameIn.value)}</p>
+        <p><strong>Roll:</strong> ${escapeHtml(rollIn.value)}</p>
+        <p><strong>Semester:</strong> ${escapeHtml(semIn.value)}</p>
+        <p><strong>CGPI:</strong> ${escapeHtml(cgpiIn.value)}</p>
+      `;
+        }
+
+        document.getElementById('calcBtn').addEventListener('click', () => {
+            alert('Your CGPI is ' + cgpiIn.value);
+        });
+
+        document.getElementById('saveBtn').addEventListener('click', () => {
+            // basic "save" to localStorage
+            const data = {
+                name: nameIn.value,
+                roll: rollIn.value,
+                semester: semIn.value,
+                cgpi: cgpiIn.value
+            };
+            localStorage.setItem('profileData', JSON.stringify(data));
+            updateSummary();
+            alert('Saved locally in browser storage.');
+        });
+
+        // load saved
+        window.addEventListener('load', () => {
+            const saved = localStorage.getItem('profileData');
+            if (saved) {
+                const d = JSON.parse(saved);
+                nameIn.value = d.name || '';
+                rollIn.value = d.roll || '';
+                semIn.value = d.semester || d.sem || '';
+                cgpiIn.value = d.cgpi || '';
+                updateSummary();
+            } else {
+                updateSummary();
+            }
+        });
+
+        // helper to avoid simple injection when showing values
+        function escapeHtml(s) {
+            if (!s) return '';
+            return s.replace(/[&<>"']/g, function (m) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": "&#39;" }[m]); });
+        }
+    </script>
+</body>
+
+</html>
